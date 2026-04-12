@@ -71,7 +71,7 @@ class Gated_SMD(nn.Module):
         x = self.project_out(x)
         return x
 
-class CDSK_MetaBlock(nn.Module):
+class HGSK_Block(nn.Module):
     def __init__(self, dim,drop_path=0.):
         super().__init__()
         self.norm1 = LayerNorm(dim)
@@ -99,7 +99,7 @@ class hGSKNet (nn.Module):
             nn.ReLU()
         )
 
-        self.body = CDSK_MetaBlock(
+        self.body = HGSK_Block(
             embed_dim
         )
         # Head
